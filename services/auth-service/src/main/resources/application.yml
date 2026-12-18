@@ -1,0 +1,45 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/circleup_auth}
+    username: ${DB_USERNAME:circleup}
+    password: ${DB_PASSWORD:circleup_local_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+circleup:
+  security:
+    jwt:
+      secret-base64: ${JWT_SECRET_BASE64}
+      access-token-minutes: ${JWT_ACCESS_MINUTES:15}
+      refresh-token-days: ${JWT_REFRESH_DAYS:30}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
